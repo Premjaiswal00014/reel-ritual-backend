@@ -11,7 +11,7 @@ const allowedOrigins = [
   'http://localhost:3000',           // Local development
   //'http://localhost:5000',           // For testing
   'http://127.0.0.1:3000',          // Alternative localhost
-  'https://reel-ritual-frontend.netlify.app',
+  'https://reel-ritual.netlify.app',
   // Production domain
   //process.env.CORS_ORIGIN           // Production domain from environment
 ].filter(Boolean); // Remove undefined values
@@ -49,6 +49,8 @@ const corsOptions = {
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
 
 // Serve static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
