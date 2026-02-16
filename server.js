@@ -9,28 +9,40 @@ const app = express();
 // CORS Configuration - Allow multiple origins for development and production
 const allowedOrigins = [
   'http://localhost:3000',           // Local development
-  'http://localhost:5000',           // For testing
+  //'http://localhost:5000',           // For testing
   'http://127.0.0.1:3000',          // Alternative localhost
-  'https://reelritual-frontend.vercel.app',              // Production domain
-  process.env.CORS_ORIGIN           // Production domain from environment
+  'https://reel-ritual-frontend.netlify.app',
+  // Production domain
+  //process.env.CORS_ORIGIN           // Production domain from environment
 ].filter(Boolean); // Remove undefined values
 
-const corsOptions = {
-  origin: function(origin, callback) {
+//const corsOptions = {
+  //origin: function(origin, callback) {
     // Allow requests with no origin (like mobile apps or curl requests)
     //if (!origin || allowedOrigins.includes(origin)) {
-    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else if (process.env.NODE_ENV === 'development') {
+    //if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      //callback(null, true);
+    //} else if (process.env.NODE_ENV === 'development') {
       // In development, allow all origins
+      //callback(null, true);
+    //} else {
+      //callback(new Error('Not allowed by CORS'));
+    //}
+  //},
+  //credentials: true,
+  //methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  //allowedHeaders: ['Content-Type', 'Authorization']
+//};
+const corsOptions = {
+  origin: function(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      console.log("❌ Blocked by CORS:", origin);
+      callback(new Error("Not allowed by CORS"));
     }
   },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  credentials: true
 };
 
 // Middleware
