@@ -11,7 +11,7 @@ const allowedOrigins = [
   'http://localhost:3000',           // Local development
   'http://localhost:5000',           // For testing
   'http://127.0.0.1:3000',          // Alternative localhost
-  'http://reelritual-frontend.vercel.app',              // Production domain
+  'https://reelritual-frontend.vercel.app',              // Production domain
   process.env.CORS_ORIGIN           // Production domain from environment
 ].filter(Boolean); // Remove undefined values
 
